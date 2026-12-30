@@ -200,6 +200,7 @@
     <string name="test_message_body">የሙከራ ክፍያ ማሳወቂያ (%1$s)</string>
     <string name="test_message_sender">ShopPayTest</string>
     <string name="error_session_offline">መግቢያዎን አሁን ማረጋገጥ አልተቻለም። በተቀመጠው መረጃ እንደገቡ ይቆያሉ።</string>
+    <string name="error_session_expired">የመግቢያ ጊዜዎ አብቅቷል። እባክዎ እንደገና ይግቡ። ያልተላኩ የSMS መልዕክቶች በደህና ተቀምጠዋል።</string>
     <string name="error_network">የግንኙነት ችግር። እባክዎ እንደገና ይሞክሩ።</string>
 
     <!-- Background Receiver / Worker Messages -->
