@@ -252,7 +252,11 @@ export default function App() {
   };
 
   const setAllOnDuty = async (onDuty: boolean) => {
-    await Promise.all(salespeople.map((person) => updateSalesperson(person.id, { isOnDuty: onDuty })));
+    await Promise.all(salespeople.map((person) =>
+      api(`/api/salespeople/${encodeURIComponent(person.id)}`, requireToken(), {
+        method: 'PUT', body: JSON.stringify({ isOnDuty: onDuty }),
+      })
+    ));
     await refreshSalespeople();
   };
 
