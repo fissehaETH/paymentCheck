@@ -2101,11 +2101,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleApiError(ex: Exception) {
         if (ex is ApiException && ex.statusCode == 401) {
-            Toast.makeText(
-                this,
-                getString(R.string.error_session_offline),
-                Toast.LENGTH_LONG
-            ).show()
+            // Expired/invalid server sessions must return to sign-in instead of
+            // leaving the app in a state where every protected action keeps failing.
+            performSignOut()
+            showAuthError(getString(R.string.error_session_expired))
         } else {
             Toast.makeText(
                 this,
