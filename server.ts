@@ -28,6 +28,7 @@ import {
   decryptJson,
   encryptJson,
   hasPersistentEncryptionKey,
+  validateProductionSecrets,
   hashEmailLookup,
   hashPassword,
   issueSessionToken,
@@ -625,6 +626,8 @@ function parseWebhookPayload(
 }
 
 async function startServer() {
+  // Refuse to serve customer data with an ephemeral or weak production key.
+  validateProductionSecrets();
   const app = express();
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
