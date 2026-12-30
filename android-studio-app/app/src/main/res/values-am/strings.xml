@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShopPay Verifier</string>
+
+    <!-- Header & Navigation -->
+    <string name="header_subtitle_default">የክፍያ ማሳወቂያዎች</string>
+    <string name="header_status_active">%1$s · ማሳወቂያ ነቅቷል</string>
+    <string name="header_status_setup">%1$s · ማስተካከያ ያስፈልጋል</string>
+    <string name="header_status_paused">%1$s · ማስተላለፍ ቆሟል</string>
+    <string name="header_refresh">አድስ</string>
+    <string name="header_settings">ቅንብሮች</string>
+    <string name="header_back">ተመለስ</string>
+    <string name="header_settings_subtitle">መለያ እና ቋንቋ</string>
+
+    <string name="nav_live">ቀጥታ</string>
+    <string name="nav_staff">ሰራተኞች</string>
+    <string name="nav_rules">ሕጎች</string>
+    <string name="nav_alerts">ማሳወቂያ</string>
+
+    <!-- Auth -->
+    <string name="auth_welcome_title">እንኳን ደህና መጡ</string>
+    <string name="auth_create_title">የሱቅ መለያ ይፍጠሩ</string>
+    <string name="auth_subtitle">የዚህን ስልክ የባንክ መልእክቶች ከሰራተኞችዎ የቴሌግራም ማሳወቂያ ጋር ለማገናኘት ይግቡ።</string>
+    <string name="auth_mode_sign_in">ግባ</string>
+    <string name="auth_mode_register">መለያ ፍጠር</string>
+    <string name="auth_email_label">የባለቤት ኢሜይል</string>
+    <string name="auth_email_hint">owner@yourshop.com</string>
+    <string name="auth_phone_label">ስልክ ቁጥር</string>
+    <string name="auth_phone_hint">+251 9...</string>
+    <string name="auth_shop_label">የሱቅ ስም</string>
+    <string name="auth_shop_hint">ለምሳሌ፡ ቦሌ ኤሌክትሮኒክስ</string>
+    <string name="auth_password_label">የይለፍ ቃል</string>
+    <string name="auth_password_hint">የይለፍ ቃልዎን ያስገቡ</string>
+    <string name="auth_error_email_password">ኢሜይል እና የይለፍ ቃል ያስፈልጋሉ።</string>
+    <string name="auth_error_phone_shop">ስልክ ቁጥር እና የሱቅ ስም ያስፈልጋሉ።</string>
+    <string name="auth_error_sign_in">መግባት አልተቻለም። የኢንተርኔት ግንኙነትዎን ያረጋግጡ።</string>
+    <string name="auth_permission_prompt">የክፍያ ማሳወቂያዎችን ለመጀመር «የመልእክት ፈቃድ ስጥ» የሚለውን ይጫኑ።</string>
+
+    <!-- Live Tab -->
+    <string name="live_today_label">ዛሬ የተረጋገጠ ጠቅላላ</string>
+    <string name="live_amount_value">%1$s ብር</string>
+    <string name="live_status_waiting">የክፍያ መልእክቶችን በመጠባበቅ ላይ</string>
+    <string name="live_status_paused">ማስተላለፍ ቆሟል — ለመቀጠል ከታች ያብሩ</string>
+    <string name="live_forwarding_title">መልእክት ማስተላለፍ</string>
+    <string name="live_forwarding_on">አዲስ የባንክ መልእክቶች ወደ ቴሌግራም ይላካሉ</string>
+    <string name="live_forwarding_off">ቆሟል — ምንም መልእክት አይላክም</string>
+    <string name="live_status_all_delivered">ሁሉም ማሳወቂያዎች ተልከዋል</string>
+    <string name="live_status_pending_one">1 ኢንተርኔት በመጠባበቅ ላይ — ለማየት ይጫኑ</string>
+    <string name="live_status_pending_many">%1$d ኢንተርኔት በመጠባበቅ ላይ — ለማየት ይጫኑ</string>
+    <string name="live_status_failed_one">1 አልተሳካም፣ እንደገና ለመሞከር ይጫኑ</string>
+    <string name="live_status_failed_many">%1$d አልተሳኩም፣ እንደገና ለመሞከር ይጫኑ</string>
+    <string name="live_staff_none">በስራ ላይ፡ ማንም አልተመደበም</string>
+    <string name="live_staff_list">በስራ ላይ፡ %1$s</string>
+    <string name="live_recent_title">የቅርብ ጊዜ ክፍያዎች</string>
+    <string name="live_empty">እስካሁን የክፍያ መልእክቶች የሉም።</string>
+    <string name="live_tx_meta">ከ፡ %1$s · ማጣቀሻ፡ %2$s\nሰዓት፡ %3$s\nሰራተኛ፡ %4$s\n%5$s</string>
+    <string name="live_resend_button">እንደገና ላክ</string>
+    <string name="live_resent_toast">በቴሌግራም እንደገና ተልኳል።</string>
+
+    <!-- Status Labels -->
+    <string name="status_sent">ተልኳል</string>
+    <string name="status_pending">በመጠባበቅ ላይ</string>
+    <string name="status_failed">አልተሳካም</string>
+    <string name="status_ignored">ተዘሏል</string>
+    <string name="status_blocked">ታግዷል</string>
+
+    <!-- Staff Tab -->
+    <string name="staff_add_title">ሰራተኛ ጨምር</string>
+    <string name="staff_add_subtitle">በዚህ ስልክ ተቀምጦ ከጀርባ በራስ-ሰር ይመሳሰላል።</string>
+    <string name="staff_name_hint">ሙሉ ስም</string>
+    <string name="staff_note_hint">ስልክ ወይም የካውንተር ማስታወሻ (አማራጭ)</string>
+    <string name="staff_chat_id_hint">የቴሌግራም Chat ID (ቁጥሮች)</string>
+    <string name="staff_on_duty_switch">አሁን በስራ ላይ</string>
+    <string name="staff_save_button">ሰራተኛ አስቀምጥ</string>
+    <string name="staff_list_title">የእርስዎ ሰራተኞች</string>
+    <string name="staff_empty">እስካሁን ሰራተኛ አልተጨመረም። ከላይ ይጨምሩ።</string>
+    <string name="staff_validation_error">ትክክለኛ ስም እና የቴሌግራም Chat ID ቁጥር ያስገቡ።</string>
+    <string name="staff_add_error">ሰራተኛውን ማስቀመጥ አልተቻለም።</string>
+    <string name="staff_chat_id_line">Chat ID: %1$s</string>
+    <string name="staff_chat_id_note_line">Chat ID: %1$s · %2$s</string>
+    <string name="staff_on_duty">በስራ ላይ</string>
+    <string name="staff_off_duty">ከስራ ውጭ</string>
+    <string name="staff_delete">ሰርዝ</string>
+
+    <!-- Rules Tab -->
+    <string name="rules_banks_title">የተፈቀዱ ባንኮች</string>
+    <string name="rules_banks_subtitle">ከእነዚህ የባንክ መለያዎች የሚመጡ መልእክቶች ብቻ ከዚህ ስልክ ይላካሉ።</string>
+    <string name="rules_bank_hint">ለምሳሌ፡ CBE ወይም Telebirr</string>
+    <string name="rules_add_bank">ባንክ ጨምር</string>
+    <string name="rules_bank_exists">«%1$s» ቀድሞውኑ በዝርዝሩ ውስጥ አለ።</string>
+    <string name="rules_banks_empty">እስካሁን ባንክ አልተጨመረም። ማሳወቂያ እንዲጀምር የባንክ መለያ ከላይ ይጨምሩ።</string>
+    <string name="rules_remove">አስወግድ</string>
+    <string name="rules_hide_balance">የሂሳብ ቀሪ ደብቅ</string>
+    <string name="rules_ignore_debits">ወጪ እና ማስታወቂያዎችን ዝለል (OTP ሁልጊዜ ይታገዳል)</string>
+    <string name="rules_test_title">መልእክት ሞክር</string>
+    <string name="rules_test_sender_hint">የባንክ ላኪ ስም (ለምሳሌ፡ CBE)</string>
+    <string name="rules_test_message_hint">የናሙና የባንክ መልእክት እዚህ ያስገቡ…</string>
+    <string name="rules_test_button">መልእክት ሞክር</string>
+    <string name="rules_test_missing">የባንክ ላኪ ስም እና የናሙና መልእክት ያስገቡ።</string>
+
+    <!-- Alerts Tab -->
+    <string name="sms_settings_title">የስልክ ማስተካከያ</string>
+    <string name="alerts_setup_subtitle">ይህ ስልክ የባንክ ክፍያ መልእክቶችን አንብቦ በራስ-ሰር እንዲልክ ፈቃድ ይስጡ።</string>
+    <string name="grant_permissions">የመልእክት ፈቃድ ስጥ</string>
+    <string name="battery_unrestricted">እንዳይዘጋ ፍቀድ</string>
+    <string name="alerts_auto_forward">የክፍያ መልእክቶችን በራስ-ሰር ላክ</string>
+    <string name="send_test_sms">መልእክት ሞክር</string>
+    <string name="perm_granted">ተፈቅዷል</string>
+    <string name="perm_missing">ያስፈልጋል («የመልእክት ፈቃድ ስጥ» ይጫኑ)</string>
+    <string name="perm_optional_missing">አማራጭ (አልበራም)</string>
+    <string name="perm_battery_ok">ሁልጊዜ ንቁ</string>
+    <string name="perm_battery_limited">ውስን («እንዳይዘጋ ፍቀድ» ይጫኑ)</string>
+    <string name="perm_storage_protected">በዚህ ስልክ የተጠበቀ</string>
+    <string name="perm_connection_active">ተገናኝቷል</string>
+    <string name="perm_connection_pending">ለማገናኘት ይግቡ</string>
+    <string name="perm_monitor_running">24/7 እየሰራ ነው</string>
+    <string name="perm_monitor_paused">ቆሟል</string>
+    <string name="autostart_button">ራስ-ሰር ጅምር እና ከጀርባ መቆየት ፍቀድ</string>
+    <string name="autostart_fallback_toast">ማሳወቂያ እንዳይቆም ራስ-ሰር ጅምርን ያብሩ እና ባትሪን ያልተገደበ ያድርጉ።</string>
+    <string name="perm_details_format">24/7 መቆጣጠሪያ፡ %7$s\nየክፍያ መልእክት መቀበል፡ %1$s\nየክፍያ መልእክት ማንበብ፡ %2$s\nማሳወቂያዎች፡ %3$s\nከጀርባ ንቁ መሆን፡ %4$s\nየተቀመጡ መልእክቶች፡ %5$s\nግንኙነት፡ %6$s</string>
+
+    <string name="alerts_health_attention">ትኩረት ያስፈልጋል (%1$d በተከታታይ አልተሳኩም)</string>
+    <string name="alerts_health_retrying">በመሞከር ላይ (%1$d የቅርብ ችግር)</string>
+    <string name="alerts_health_healthy">በጥሩ ሁኔታ እየሰራ ነው</string>
+    <string name="alerts_health_standby">ዝግጁ</string>
+    <string name="alerts_log_format">ሁኔታ፡ %1$s\n%2$s</string>
+    <string name="alerts_log_last_event">የመጨረሻ ዝመና፡ %1$s</string>
+    <string name="alerts_log_last_delivered">መጨረሻ የተላከበት፡ %1$s</string>
+    <string name="alerts_no_activity">እስካሁን ምንም መልእክት አልተላከም።</string>
+
+    <string name="alerts_history_title">የመልእክት ታሪክ</string>
+    <string name="alerts_history_summary">በመጠባበቅ ላይ፡ %1$d · ተልኳል፡ %2$d · አልተሳካም፡ %3$d · ታግዷል፡ %4$d</string>
+    <string name="alerts_history_oldest">ረጅም የቆየ በመጠባበቅ ላይ፡ %1$s</string>
+    <string name="alerts_history_retries">ድጋሚ ሙከራዎች፡ %1$d</string>
+    <string name="alerts_history_empty">በዚህ ስልክ የተቀመጡ መልእክቶች እስካሁን የሉም።</string>
+    <string name="alerts_retry_now">አሁን እንደገና ሞክር</string>
+    <string name="alerts_retry_queued">እንደገና ለመላክ ተይዟል</string>
+    <string name="alerts_send_waiting_now">%1$d የሚጠበቁትን አሁን ላክ</string>
+    <string name="alerts_sending_now">የሚጠበቁ መልእክቶች በመላክ ላይ…</string>
+    <string name="alerts_flush_done">%1$d የሚጠበቁ መልእክቶች ተልከዋል።</string>
+    <string name="alerts_flush_partial">%1$d ተልከዋል፣ %2$d ገና በመጠባበቅ ላይ ናቸው። ግንኙነት ወይም ቁልፍ ያረጋግጡ።</string>
+    <string name="alerts_flush_busy">የሚጠበቁ መልእክቶች ቀድሞውኑ በመላክ ላይ ናቸው…</string>
+    <string name="alerts_forwarding_paused_toast">ማስተላለፍ ቆሟል። የሚጠበቁ መልእክቶችን ለመላክ ያብሩት።</string>
+    <string name="forwarding_enabled_toast">መልእክት ማስተላለፍ በርቷል።</string>
+    <string name="forwarding_disabled_toast">መልእክት ማስተላለፍ ቆሟል።</string>
+    <string name="alerts_mins_ago">ከ%1$d ደቂቃ በፊት</string>
+    <string name="alerts_hours_mins_ago">ከ%1$d ሰዓት %2$d ደቂቃ በፊት</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_account_title">የሱቅ መለያ</string>
+    <string name="settings_account_info">ሱቅ፡ %1$s\nኢሜይል፡ %2$s\nግንኙነት፡ %3$s\nየቴሌግራም ቦት፡ %4$s</string>
+    <string name="settings_connected_masked">ተገናኝቷል (%1$s)</string>
+    <string name="settings_connected_yes">ተገናኝቷል</string>
+    <string name="settings_bot_missing">እስካሁን አልተዋቀረም</string>
+    <string name="settings_telegram_title">የቴሌግራም ማሳወቂያዎች</string>
+    <string name="settings_test_telegram">ቴሌግራም ሞክር</string>
+    <string name="settings_reset_connection">ግንኙነት ዳግም አስጀምር</string>
+    <string name="settings_reset_success">ግንኙነት ዳግም ተጀምሮ ከዚህ ስልክ ጋር ተመሳስሏል።</string>
+    <string name="settings_language_title">ቋንቋ</string>
+    <string name="settings_language_subtitle">ለዚህ ስልክ የመተግበሪያውን ቋንቋ ይምረጡ።</string>
+    <string name="settings_lang_english">English</string>
+    <string name="settings_lang_amharic">አማርኛ</string>
+    <string name="settings_sign_out">ውጣ</string>
+    <string name="settings_privacy_title">ግላዊነት እና ታሪክ</string>
+    <string name="settings_hide_notif_preview">በማሳወቂያዎች ላይ የባንክ ስም ደብቅ</string>
+    <string name="settings_clear_history">የተላከ ታሪክ አጽዳ</string>
+    <string name="settings_clear_history_done">%1$d የተቀመጡ መዝገቦች ተጽድተዋል። ያልተላኩ መልእክቶች ተጠብቀዋል።</string>
+    <string name="settings_clear_history_empty">የሚጸዳ የተጠናቀቀ ታሪክ የለም።</string>
+    <string name="settings_app_version">ስሪት %1$s</string>
+
+    <!-- Confirmation Dialogs -->
+    <string name="dialog_cancel">ተወው</string>
+    <string name="dialog_delete_staff_title">ሰራተኛውን ይሰርዙ?</string>
+    <string name="dialog_delete_staff_message">%1$sን ከቡድንዎ ማስወገድ ይፈልጋሉ? የክፍያ ማሳወቂያዎችን መቀበል ያቆማሉ።</string>
+    <string name="dialog_delete_staff_confirm">ሰርዝ</string>
+
+    <string name="dialog_remove_bank_title">ባንኩን ያስወግዱ?</string>
+    <string name="dialog_remove_bank_message">ከ%1$s የሚመጡ የክፍያ መልእክቶችን መላክ ይቁም?</string>
+    <string name="dialog_remove_bank_confirm">አስወግድ</string>
+
+    <string name="dialog_reset_connection_title">ግንኙነት ዳግም ይጀመር?</string>
+    <string name="dialog_reset_connection_message">ይህ አዲስ የግንኙነት ቁልፍ ፈጥሮ ይህን ስልክ ያዘምናል። ሌሎች የተገናኙ ስልኮች እንደገና መግባት ይኖርባቸዋል።</string>
+    <string name="dialog_reset_connection_confirm">ዳግም አስጀምር</string>
+
+    <string name="dialog_sign_out_title">መውጣት ይፈልጋሉ?</string>
+    <string name="dialog_sign_out_message">እስኪገቡ ድረስ ለውጦችን ማመሳሰል ይቆማል። ያልተላኩ የክፍያ መልእክቶች በዚህ ስልክ በደህንነት ይቆያሉ።</string>
+    <string name="dialog_sign_out_confirm">ውጣ</string>
+
+    <string name="dialog_clear_history_title">የተላከ ታሪክ ይጽዳ?</string>
+    <string name="dialog_clear_history_message">የተላኩ፣ ያልተሳኩ እና የታገዱ መዝገቦችን ከዚህ ስልክ ያስወግዱ? ያልተላኩ የሚጠበቁ መልእክቶች በደህንነት ይቆያሉ።</string>
+    <string name="dialog_clear_history_confirm">አጽዳ</string>
+
+    <!-- Background Status & Toasts -->
+    <string name="sync_synced">ተመሳስሏል</string>
+    <string name="sync_in_progress">ከጀርባ በማመሳሰል ላይ…</string>
+    <string name="sync_queued">ተቀምጧል — ኢንተርኔት ሲኖር ይመሳሰላል</string>
+    <string name="battery_already_active">ቀድሞውኑ ከጀርባ እንዲሰራ ተፈቅዷል።</string>
+    <string name="test_sign_in_first">ይህን ስልክ ለማገናኘት መጀመሪያ ይግቡ።</string>
+    <string name="test_saved_queued">የሙከራ መልእክት ተቀምጦ ለመላክ ተይዟል።</string>
+    <string name="test_message_body">የሙከራ ክፍያ ማሳወቂያ (%1$s)</string>
+    <string name="test_message_sender">ShopPayTest</string>
+    <string name="error_session_offline">መግቢያዎን አሁን ማረጋገጥ አልተቻለም። በተቀመጠው መረጃ እንደገቡ ይቆያሉ።</string>
+    <string name="error_network">የግንኙነት ችግር። እባክዎ እንደገና ይሞክሩ።</string>
+
+    <!-- Background Receiver / Worker Messages -->
+    <string name="sms_blocked_redacted">[የOTP ወይም የማረጋገጫ ኮድ ታግዷል]</string>
+    <string name="sms_blocked_detail">የደህንነት ኮድ በዚህ ስልክ ታግዷል (አልተላከም)</string>
+    <string name="sms_blocked_log">ከ%1$s የመጣ የደህንነት ኮድ ታግዷል</string>
+    <string name="sms_skipped_sender_log">ካልተፈቀደ ላኪ የመጣ መልእክት ተዘሏል፡ %1$s</string>
+    <string name="sms_saved_waiting_detail">በስልክ ተቀምጧል — ኢንተርኔት በመጠባበቅ ላይ</string>
+    <string name="sms_waiting_signin_log">በስልክ ተቀምጧል — ግንኙነት ለማጠናቀቅ ይግቡ።</string>
+    <string name="sms_sent_detail">ወደ ShopPay ተልኳል</string>
+    <string name="sms_sent_log">ከ%1$s ማሳወቂያ ተልኳል</string>
+    <string name="sms_notif_channel">የክፍያ ማሳወቂያዎች</string>
+    <string name="sms_notif_title">ከ%1$s</string>
+    <string name="sms_notif_private_title">የክፍያ ማሳወቂያ</string>
+    <string name="sms_notif_body">የክፍያ ማሳወቂያ ተልኳል</string>
+    <string name="sms_rejected_detail">በሰርቨር ተቀባይነት አላገኘም</string>
+    <string name="sms_rejected_code_detail">በሰርቨር ተቀባይነት አላገኘም (HTTP %1$d)</string>
+    <string name="sms_retry_connection_detail">የግንኙነት ችግር — በራስ-ሰር እንደገና ይሞከራል</string>
+    <string name="sms_retry_busy_detail">ሰርቨር ተጨናንቋል — በራስ-ሰር እንደገና ይሞከራል</string>
+    <string name="sms_retry_server_code_detail">የሰርቨር ችግር (HTTP %1$d) — በራስ-ሰር እንደገና ይሞከራል</string>
+    <string name="sms_retry_key_detail">የዘመነ ግንኙነት በመጠባበቅ ላይ — በራስ-ሰር እንደገና ይሞከራል</string>
+    <string name="sms_offline_detail">ኢንተርኔት የለም — በስልክ ተቀምጧል፣ ሲመጣ ይላካል</string>
+    <string name="sms_offline_reason_detail">%1$s — በስልክ ተቀምጧል፣ ሲመጣ ይላካል</string>
+    <string name="sms_err_dns">ሰርቨሩን ማግኘት አልተቻለም</string>
+    <string name="sms_err_timeout">ግንኙነቱ ጊዜው አልፏል</string>
+    <string name="sms_err_network">የኢንተርኔት ግንኙነት የለም</string>
+    <string name="sms_offline_log">ኢንተርኔት የለም — ግንኙነት በመጠባበቅ ላይ።</string>
+    <string name="sms_paused_log">ማስተላለፍ በባለቤቱ ቆሟል።</string>
+    <string name="monitor_notif_channel">24/7 የክፍያ መቆጣጠሪያ</string>
+    <string name="monitor_notif_text">የባንክ ክፍያ መልእክቶችን 24/7 በመጠበቅ ላይ</string>
+
+    <!-- App Updates (GitHub Releases) -->
+    <string name="update_banner_title">አዲስ የመተግበሪያ ስሪት አለ</string>
+    <string name="update_banner_message_version">ስሪት %1$s ከGitHub ለማውረድ ዝግጁ ነው።</string>
+    <string name="update_banner_message_generic">አዲስ ስሪት ከGitHub ለማውረድ ዝግጁ ነው።</string>
+    <string name="update_action_now">አሁን አዘምን</string>
+    <string name="update_action_later">በኋላ</string>
+    <string name="update_notif_channel">የመተግበሪያ ዝማኔዎች</string>
+    <string name="settings_check_updates">ዝማኔዎችን ፈትሽ</string>
+    <string name="update_checking">በGitHub ላይ ዝማኔዎችን በመፈለግ ላይ…</string>
+    <string name="update_up_to_date">የመጨረሻውን ስሪት እየተጠቀሙ ነው።</string>
+    <string name="update_check_failed">አሁን ዝማኔዎችን ማረጋገጥ አልተቻለም። ቆይተው እንደገና ይሞክሩ።</string>
+    <string name="update_open_failed">የGitHub ማውረጃ ሊንኩን መክፈት አልተቻለም።</string>
+    <string name="update_downloading_percent">ዝማኔ በማውረድ ላይ… %1$d%%</string>
+    <string name="update_downloading_indeterminate">ዝማኔ በማውረድ ላይ…</string>
+    <string name="update_verifying">የዝማኔ ፋይሉን በማረጋገጥ ላይ…</string>
+    <string name="update_ready_installing">መጫኛ በመክፈት ላይ…</string>
+    <string name="update_install_permission_title">የመተግበሪያ ዝማኔዎችን ፍቀድ</string>
+    <string name="update_install_permission_message">ShopPay Verifier በዚህ ስልክ ላይ ዝማኔዎችን እንዲጭን ፍቀድ። ካበሩት በኋላ ዝማኔውን ለመጨረስ ተመለስ ይጫኑ።</string>
+    <string name="update_install_permission_action">ፍቀድ</string>
+    <string name="update_download_failed">ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።</string>
+    <string name="update_verify_failed">የዝማኔ ፋይሉን ማረጋገጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="update_install_failed">የአንድሮይድ መጫኛውን መክፈት አልተቻለም።</string>
+    <string name="update_already_downloading">ዝማኔው ቀድሞውኑ በማውረድ ላይ ነው…</string>
+    <string name="update_open_browser_fallback">በብራውዘር አውርድ</string>
+</resources>
