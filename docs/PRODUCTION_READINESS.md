@@ -7,7 +7,7 @@ This guide keeps the current Android + web/backend product and documents the min
 Configure these in the hosting provider's secret manager (never commit real values):
 
 - `APP_ENCRYPTION_KEY`: required, stable secret with at least 32 characters. It encrypts owner profiles, staff records and bank-whitelist payloads and is also used to derive the session-signing key when `SESSION_SECRET` is not set.
-- `SESSION_SECRET`: recommended, independent stable secret with at least 32 characters. Changing it invalidates existing sessions.
+- `SESSION_SECRET`: recommended, independent stable secret with at least 32 characters. Changing it invalidates existing sessions. Signed login sessions now expire after 30 days; users must sign in again after expiry. The first deployment of this change also invalidates older session tokens that did not contain an expiry.
 - `APPS_SCRIPT_URL`: deployed Google Apps Script web-app URL.
 - `APPS_SCRIPT_SHARED_SECRET`: shared secret matching the Apps Script deployment.
 - `TELEGRAM_BOT_TOKEN`: Telegram bot token. Prefer the environment secret over storing it in the application database.
@@ -65,7 +65,7 @@ The repository's CI builds the Android debug variant. A passing debug build is n
 
 - Replace the JSON file store with a transactional database before multi-instance deployment.
 - Move webhook idempotency and rate limiting to shared persistent storage before running multiple server instances.
-- Add session expiry and revocation with a migration plan for existing Android clients.
+- Add per-device session revocation and a secure logout/revoke endpoint; current tokens expire after 30 days, while immediate individual-device revocation is not yet implemented.
 - Add end-to-end Android tests and real-device carrier/SIM validation.
 - Add monitored alerts for repeated Telegram/Sheets failures and database backup age.
 - Establish a documented privacy/retention policy for raw and sanitized SMS transaction records.
