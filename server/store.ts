@@ -118,35 +118,47 @@ function createEmptyDatabase(): DatabaseSchema {
 
 let cachedDb: DatabaseSchema | null = null;
 
+function syncFileToDisk(filePath: string): void {
+  const fd = fs.openSync(filePath, 'r');
+  try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+}
+
+function syncDirectoryToDisk(directoryPath: string): void {
+  // Directory fsync is supported on common POSIX production hosts. Some
+  // platforms (notably Windows) do not allow opening directories this way.
+  let fd: number | undefined;
+  try { fd = fs.openSync(directoryPath, 'r'); fs.fsyncSync(fd); }
+  catch { /* Best effort; the database file itself is fsynced. */ }
+  finally { if (fd !== undefined) fs.closeSync(fd); }
+}
+
 function persistDb(db: DatabaseSchema): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
+  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+  try { fs.chmodSync(DATA_DIR, 0o700); } catch { /* Host may not support chmod. */ }
 
-  const tmpFile = `${DB_FILE}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`;
+  const suffix = '.' + process.pid + '.' + crypto.randomBytes(6).toString('hex') + '.tmp';
+  const tmpFile = DB_FILE + suffix;
+  const backupTmpFile = DB_BACKUP_FILE + suffix;
   try {
-    fs.writeFileSync(tmpFile, JSON.stringify(db, null, 2), {
-      encoding: 'utf-8',
-      mode: 0o600,
-    });
+    fs.writeFileSync(tmpFile, JSON.stringify(db, null, 2), { encoding: 'utf-8', mode: 0o600, flag: 'wx' });
+    // Persist the replacement contents before changing canonical filenames.
+    syncFileToDisk(tmpFile);
 
-    // Keep the last known-good database before replacing the live file. Never
-    // overwrite a valid backup with a corrupt live file.
+    // Prepare and fsync a temporary backup, then atomically swap it into place.
+    // A crash while preparing the backup leaves the previous backup intact.
     if (readDatabaseFile(DB_FILE)) {
-      fs.copyFileSync(DB_FILE, DB_BACKUP_FILE);
-      try {
-        fs.chmodSync(DB_BACKUP_FILE, 0o600);
-      } catch {
-        // File permissions may not be supported by every deployment platform.
-      }
+      fs.copyFileSync(DB_FILE, backupTmpFile, fs.constants.COPYFILE_EXCL);
+      try { fs.chmodSync(backupTmpFile, 0o600); } catch { /* Host may not support chmod. */ }
+      syncFileToDisk(backupTmpFile);
+      fs.renameSync(backupTmpFile, DB_BACKUP_FILE);
+      syncDirectoryToDisk(DATA_DIR);
     }
 
     fs.renameSync(tmpFile, DB_FILE);
+    syncDirectoryToDisk(DATA_DIR);
   } catch (err) {
-    try {
-      if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
-    } catch {
-      // Best-effort temp file cleanup
+    for (const candidate of [tmpFile, backupTmpFile]) {
+      try { if (fs.existsSync(candidate)) fs.unlinkSync(candidate); } catch { /* Best effort cleanup. */ }
     }
     throw err;
   }

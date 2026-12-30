@@ -200,6 +200,7 @@
     <string name="test_message_body">Test payment alert (%1$s)</string>
     <string name="test_message_sender">ShopPayTest</string>
     <string name="error_session_offline">Could not confirm your sign-in right now. Staying signed in with your saved data.</string>
+    <string name="error_session_expired">Your sign-in session expired. Please sign in again. Pending SMS messages remain safely queued.</string>
     <string name="error_network">Connection problem. Please try again.</string>
 
     <!-- Background Receiver / Worker Messages -->

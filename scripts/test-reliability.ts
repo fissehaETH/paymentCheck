@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type { Request, Response } from 'express';
 import { createRateLimiter, webhookOwnerKey } from '../server/rateLimit.ts';
 import { isOtpOrVerificationMessage, processIncomingSms } from '../server/smsProcessor.ts';
+import { issueSessionToken, validateProductionSecrets, verifySessionToken } from '../server/cryptoVault.ts';
 
 // 1. SMS filtering, OTP blocking, balance masking, and parenthesized sender parsing
 {
@@ -277,6 +279,46 @@ import { isOtpOrVerificationMessage, processIncomingSms } from '../server/smsPro
   } finally {
     process.chdir(originalCwd);
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+// 5. Production encryption configuration must fail closed when absent or weak.
+{
+  const oldNodeEnv = process.env.NODE_ENV;
+  const oldEncryptionKey = process.env.APP_ENCRYPTION_KEY;
+  const oldSessionSecret = process.env.SESSION_SECRET;
+  try {
+    process.env.NODE_ENV = 'production';
+    delete process.env.APP_ENCRYPTION_KEY;
+    delete process.env.SESSION_SECRET;
+    assert.throws(() => validateProductionSecrets(), /APP_ENCRYPTION_KEY.*32 characters/i);
+    process.env.APP_ENCRYPTION_KEY = 'short-key';
+    assert.throws(() => validateProductionSecrets(), /APP_ENCRYPTION_KEY.*32 characters/i);
+    process.env.APP_ENCRYPTION_KEY = 'a'.repeat(48);
+    process.env.SESSION_SECRET = 'short-session-secret';
+    assert.throws(() => validateProductionSecrets(), /SESSION_SECRET.*32 characters/i);
+    process.env.SESSION_SECRET = 's'.repeat(48);
+    assert.doesNotThrow(() => validateProductionSecrets());
+
+    const liveToken = issueSessionToken('usr_session_test');
+    assert.equal(verifySessionToken(liveToken), 'usr_session_test');
+    assert.equal(verifySessionToken(`${liveToken}tampered`), null);
+
+    const sessionKey = crypto.createHmac('sha256', 'shoppay-session-v1')
+      .update(process.env.SESSION_SECRET, 'utf8').digest();
+    const expiredPayload = Buffer.from(JSON.stringify({
+      uid: 'usr_expired',
+      iat: Date.now() - 40 * 24 * 60 * 60 * 1000,
+      exp: Date.now() - 10 * 24 * 60 * 60 * 1000,
+      nonce: 'expired-test',
+    }), 'utf8').toString('base64url');
+    const expiredSignature = crypto.createHmac('sha256', sessionKey)
+      .update(expiredPayload, 'utf8').digest('base64url');
+    assert.equal(verifySessionToken(`${expiredPayload}.${expiredSignature}`), null);
+  } finally {
+    if (oldNodeEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = oldNodeEnv;
+    if (oldEncryptionKey === undefined) delete process.env.APP_ENCRYPTION_KEY; else process.env.APP_ENCRYPTION_KEY = oldEncryptionKey;
+    if (oldSessionSecret === undefined) delete process.env.SESSION_SECRET; else process.env.SESSION_SECRET = oldSessionSecret;
   }
 }
 
