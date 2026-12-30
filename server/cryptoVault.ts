@@ -141,13 +141,17 @@ interface SessionClaims {
   uid: string;
   iat: number;
   nonce: string;
-  exp?: number | null;
+  exp: number;
 }
 
+const SESSION_TOKEN_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
 export function issueSessionToken(userId: string): string {
+  const issuedAt = Date.now();
   const claims: SessionClaims = {
     uid: userId,
-    iat: Date.now(),
+    iat: issuedAt,
+    exp: issuedAt + SESSION_TOKEN_TTL_MS,
     nonce: crypto.randomBytes(8).toString('hex'),
   };
   const payloadB64 = Buffer.from(JSON.stringify(claims), 'utf8').toString('base64url');
@@ -166,7 +170,11 @@ export function verifySessionToken(token: string): string | null {
   if (!timingSafeMatch(sigProvided, expectedSig)) return null;
   try {
     const claims = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8')) as SessionClaims;
+    const now = Date.now();
     if (!claims || typeof claims.uid !== 'string' || !claims.uid.trim()) return null;
+    if (!Number.isFinite(claims.iat) || !Number.isFinite(claims.exp)) return null;
+    if (claims.iat > now + 60_000 || claims.exp <= now) return null;
+    if (claims.exp <= claims.iat || claims.exp - claims.iat > SESSION_TOKEN_TTL_MS) return null;
     return claims.uid;
   } catch {
     return null;
