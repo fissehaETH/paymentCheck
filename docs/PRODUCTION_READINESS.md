@@ -19,7 +19,7 @@ The server now refuses production startup when the encryption key is missing or 
 
 ## 2. Persistent storage and backups
 
-The current store is a local JSON database at `data/shoppay-db.json`, with a last-known-good backup at `data/shoppay-db.json.bak`. This is suitable only for a single server process on persistent disk. It is not safe to scale horizontally or run multiple replicas: in-memory caches, rate limits and read-modify-write persistence are process-local.
+The current store is a local JSON database at `data/shoppay-db.json`, with a last-known-good backup at `data/shoppay-db.json.bak`. This is suitable only for a single server process on persistent disk. It is not safe to scale horizontally or run multiple replicas: in-memory caches, rate limits and read-modify-write persistence are process-local. Database replacements are written to a unique temporary file, fsynced, and atomically renamed; the last-known-good backup is also prepared and swapped atomically. This reduces partial-write risk after a process or host crash, but it does not provide multi-process transactions or replace off-host backups.
 
 Before public production use:
 1. Attach a persistent volume and ensure only one server process writes the JSON store.
