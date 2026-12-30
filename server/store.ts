@@ -120,7 +120,12 @@ let cachedDb: DatabaseSchema | null = null;
 
 function persistDb(db: DatabaseSchema): void {
   if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+  }
+  try {
+    fs.chmodSync(DATA_DIR, 0o700);
+  } catch {
+    // Directory permission changes may not be supported on every host.
   }
 
   const tmpFile = `${DB_FILE}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`;
