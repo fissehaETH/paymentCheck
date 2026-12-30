@@ -59,7 +59,7 @@ A healthy HTTP endpoint does not prove Telegram, Google Apps Script, carrier SMS
 - Never use production bank messages or OTPs as test fixtures. Use synthetic messages with fake names, amounts and references.
 - Increment `versionCode` for every distributed APK update.
 
-The repository's CI builds the Android debug variant. A passing debug build is not a signed release validation.
+The repository's CI builds the Android debug variant and uploads `app-debug.apk` as the `paymentcheck-debug-apk` workflow artifact for 14 days. Download it from the successful GitHub Actions run's **Artifacts** section for testing. A passing debug build is not a signed release validation.
 
 ## 5. Known release blockers / next engineering milestone
 
